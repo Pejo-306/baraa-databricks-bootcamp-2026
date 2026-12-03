@@ -1,0 +1,22 @@
+bundle:
+  name: bike_data_lakehouse
+  uuid: df2393c3-8433-4251-8dca-23b92b2812ea
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: The catalog to use
+    default: workspace
+  schema:
+    description: The schema to use
+    default: ${workspace.current_user.short_name}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-3f924558-d62b.cloud.databricks.com
+      profile: devpesho2001

@@ -1,0 +1,45 @@
+resources:
+  jobs:
+    full_data_pipeline:
+      name: bike_data_lakehouse_pipeline
+      tasks:
+        - task_key: bronze_layer
+          disabled: false
+          email_notifications: {}
+          notebook_task:
+            notebook_path: ../src/bronze.ipynb
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: silver_layer
+          depends_on:
+            - task_key: bronze_layer
+          disabled: false
+          email_notifications: {}
+          notebook_task:
+            notebook_path: ../src/silver/crm/silver_crm_cust_info.ipynb
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+        - task_key: gold_layer
+          depends_on:
+            - task_key: silver_layer
+          disabled: false
+          email_notifications: {}
+          notebook_task:
+            notebook_path: ../src/gold_customers.ipynb
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      max_concurrent_runs: 1
+      parent_path: /Workspace/Users/devpesho2001@gmail.com
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      timeout_seconds: 0
+      webhook_notifications: {}

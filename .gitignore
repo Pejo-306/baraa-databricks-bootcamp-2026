@@ -1,0 +1,128 @@
+# Python bytecode and compiled extensions
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments (uv, venv, conda)
+.venv/
+venv/
+env/
+ENV/
+conda-meta/
+.python-version
+
+# Packaging and build output (wheels, eggs, dist folders)
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+.Python
+MANIFEST
+pip-log.txt
+
+# Test, coverage and type-checker caches
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Databricks bundle state, local deployment cache and scratch work
+.databricks/
+scratch/**
+!scratch/README.md
+
+# Databricks Connect and CLI local config (may contain host or token info)
+.databrickscfg
+databricks.local.yml
+
+# Jupyter and IPython notebook checkpoints and local config
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# Local Spark and Hive artifacts created by local sessions
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# MLflow local tracking data
+mlruns/
+mlartifacts/
+
+# Local databases and query-tool dumps (SQL source files are kept)
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.duckdb.wal
+
+# Data files (keep small test fixtures by un-ignoring them under tests/)
+*.csv
+*.tsv
+*.parquet
+*.avro
+*.orc
+*.delta
+*.xlsx
+data/
+!tests/**/fixtures/**
+
+# Secrets, credentials and environment files
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.toml
+.pypirc
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+tmp/
+temp/
+
+# Vim swap, backup, undo and session files
+*.swp
+*.swo
+*~
+*.un~
+.netrwhist
+Session.vim
+Session.vis
+tags
+
+# Other editors and IDE settings
+.idea/
+.vscode/
+*.sublime-workspace
+
+# macOS and Windows system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Terraform state, in case you manage workspace infrastructure alongside
+.terraform/
+*.tfstate
+*.tfstate.*
