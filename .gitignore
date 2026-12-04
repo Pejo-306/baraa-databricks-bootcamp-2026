@@ -70,7 +70,6 @@ mlartifacts/
 *.duckdb.wal
 
 # Data files (keep small test fixtures by un-ignoring them under tests/)
-*.csv
 *.tsv
 *.parquet
 *.avro
