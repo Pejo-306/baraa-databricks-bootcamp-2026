@@ -1,0 +1,45 @@
+Table fact_sales [headercolor: #b45309] {
+  order_number            string              [not null, note: 'Regex: `^SO[0-9]{5}$`']
+  product_id              id                  [not null, ref: > dim_products.product_id]
+  customer_id             int                 [not null, ref: > dim_customers.customer_id]
+  order_date              date
+  ship_date               date
+  due_date                date
+  sales_amount            decimal(10,2)       [note: 'Calculated as `quantity_sold` * `unit_price`']
+  quantity_sold           int
+  unit_price              decimal(10,2)
+
+  Indexes {
+    (order_number, product_id, customer_id)  [pk]
+  }
+}
+
+Table dim_customers [headercolor: #1d4ed8] {
+  customer_id             int                 [pk, note: 'Surrogate key; Format: 1-to-8-digit number; Extracted from `customer_key`']
+  customer_key            string              [note: 'Regex: `^AW[0-9]{8}$`']
+  first_name              string
+  last_name               string
+  marital_status          string              [note: 'One of { `Married`, `Single`, `Not Disclosed` }']
+  gender                  string              [note: 'One of { `Male`, `Female`, `Not Disclosed` }']
+  age                     int                 [note: 'Calculated from `birth_date` at transformation time; Snapshot will go stale']
+  country_name            string
+  country_code_alpha_2    string              [note: 'ISO-3166-1 Alpha-2 country code']
+  country_code_alpha_3    string              [note: 'ISO-3166-1 Alpha-3 country code']
+  created_date            date
+}
+
+Table dim_products [headercolor: #0f766e] {
+  product_id              int                 [pk, note: 'Surrogate key, generated on (`product_key`, `start_date`)']
+  product_key             string
+  product_name            string              [note: 'Extracted from `full_product_name`']
+  "color"                 string              [note: 'Extracted from `full_product_name`']
+  size                    string              [note: 'Extracted from `full_product_name`']
+  product_line            string              [note: 'One of { `Touring`, `Road`, `Mountain`, `Sport`, `null` } ']
+  manufacturing_cost      decimal(10,2)
+  start_date              date                [note: '(Pressumed) beginning of product version validity']
+  end_date                date                [note: '(Pressumed) end of product version validity; `null` indicates current active product version']
+  category_id             string              [note: 'Format: `CC-SS` where `CC` is unique category ID and `SS` is unique subcategory ID']
+  category                string
+  subcategory             string
+  is_category_maintained  boolean
+}

@@ -1,0 +1,68 @@
+{
+  "version": "4.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "fact_sales",
+        "schemaName": "public",
+        "x": 561.9033203125,
+        "y": 12
+      },
+      {
+        "name": "dim_customers",
+        "schemaName": "public",
+        "x": 15.634138921738213,
+        "y": -20.707250295644002
+      },
+      {
+        "name": "dim_products",
+        "schemaName": "public",
+        "x": 1058.6672231123503,
+        "y": -69.65921920008357
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "product_key"
+        ],
+        "firstTableName": "dim_products",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "product_key"
+        ],
+        "secondTableName": "fact_sales",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "customer_id"
+        ],
+        "firstTableName": "dim_customers",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "customer_id"
+        ],
+        "secondTableName": "fact_sales",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}
