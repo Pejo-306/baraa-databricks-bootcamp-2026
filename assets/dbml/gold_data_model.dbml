@@ -1,6 +1,6 @@
 Table fact_sales [headercolor: #b45309] {
   order_number            string              [not null, note: 'Regex: `^SO[0-9]{5}$`']
-  product_key             string              [not null, ref: > dim_products.product_key]
+  product_id              id                  [not null, ref: > dim_products.product_id]
   customer_id             int                 [not null, ref: > dim_customers.customer_id]
   order_date              date
   ship_date               date
@@ -10,7 +10,7 @@ Table fact_sales [headercolor: #b45309] {
   unit_price              decimal(10,2)
 
   Indexes {
-    (order_number, product_key, customer_id)  [pk]
+    (order_number, product_id, customer_id)  [pk]
   }
 }
 
@@ -29,7 +29,8 @@ Table dim_customers [headercolor: #1d4ed8] {
 }
 
 Table dim_products [headercolor: #0f766e] {
-  product_key             string              [pk]
+  product_id              int                 [pk, note: 'Surrogate key, generated on (`product_key`, `start_date`)']
+  product_key             string
   product_name            string              [note: 'Extracted from `full_product_name`']
   "color"                 string              [note: 'Extracted from `full_product_name`']
   size                    string              [note: 'Extracted from `full_product_name`']
@@ -37,7 +38,7 @@ Table dim_products [headercolor: #0f766e] {
   manufacturing_cost      decimal(10,2)
   start_date              date                [note: '(Pressumed) beginning of product version validity']
   end_date                date                [note: '(Pressumed) end of product version validity; `null` indicates current active product version']
-  category_id             string              [unique, note: 'Format: `CC-SS` where `CC` is unique category ID and `SS` is unique subcategory ID']
+  category_id             string              [note: 'Format: `CC-SS` where `CC` is unique category ID and `SS` is unique subcategory ID']
   category                string
   subcategory             string
   is_category_maintained  boolean
