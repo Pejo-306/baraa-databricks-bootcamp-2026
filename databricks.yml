@@ -7,11 +7,13 @@ include:
 
 variables:
   catalog:
-    description: The catalog to use
-    default: workspace
-  schema:
-    description: The schema to use
-    default: ${workspace.current_user.short_name}
+    default: baraa_databricks_bootcamp_2026
+  bronze_schema:
+    default: bronze
+  silver_schema:
+    default: silver
+  gold_schema:
+    default: gold
 
 targets:
   dev:

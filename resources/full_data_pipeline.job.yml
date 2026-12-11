@@ -27,6 +27,16 @@ resources:
       max_concurrent_runs: 1
       queue:
         enabled: true
+      
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: bronze_schema
+          default: ${var.bronze_schema}
+        - name: silver_schema
+          default: ${var.silver_schema}
+        - name: gold_schema
+          default: ${var.gold_schema}
 
       tasks:
         # Bronze layer
@@ -126,7 +136,7 @@ resources:
         - task_key: gold_sales
           depends_on:
             - task_key: silver_crm_sales
-            - task_key: gold_customers
+            - task_key: gold_products
           notebook_task:
             notebook_path: ../src/gold/gold_sales.ipynb
             source: WORKSPACE
