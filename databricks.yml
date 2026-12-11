@@ -1,3 +1,6 @@
+experimental:
+  skip_name_prefix_for_schema: true
+
 bundle:
   name: bike_data_lakehouse
   uuid: df2393c3-8433-4251-8dca-23b92b2812ea

@@ -32,11 +32,11 @@ resources:
         - name: catalog
           default: ${var.catalog}
         - name: bronze_schema
-          default: ${var.bronze_schema}
+          default: ${resources.schemas.bronze.name}
         - name: silver_schema
-          default: ${var.silver_schema}
+          default: ${resources.schemas.silver.name}
         - name: gold_schema
-          default: ${var.gold_schema}
+          default: ${resources.schemas.gold.name}
 
       tasks:
         # Bronze layer
