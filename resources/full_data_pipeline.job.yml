@@ -1,45 +1,135 @@
+# Mermaid diagram of job DAG:
+#
+# ```mermaid
+# graph LR
+#  B[bronze] --> CI[silver_crm_cust_info]
+#  B --> PI[silver_crm_prd_info]
+#  B --> SD[silver_crm_sales_details]
+#  B --> AZ[silver_erp_cust_az12]
+#  B --> LOC[silver_erp_loc_a101]
+#  B --> CAT[silver_erp_px_cat_g1v2]
+#  CI --> GC[gold_customers]
+#  AZ --> GC
+#  LOC --> GC
+#  PI --> GP[gold_products]
+#  CAT --> GP
+#  SD --> GS[gold_sales]
+#  GP --> GS
+# ```
+
 resources:
   jobs:
     full_data_pipeline:
       name: bike_data_lakehouse_pipeline
+      performance_target: PERFORMANCE_OPTIMIZED
+
+      # Prevent concurrent runs which would conflict and overwrite each other
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+
       tasks:
+        # Bronze layer
         - task_key: bronze_layer
-          disabled: false
-          email_notifications: {}
           notebook_task:
             notebook_path: ../src/bronze.ipynb
             source: WORKSPACE
+          disabled: false
           run_if: ALL_SUCCESS
-          timeout_seconds: 0
-          webhook_notifications: {}
-        - task_key: silver_layer
+          timeout_seconds: 300
+        
+        # Silver layer
+        - task_key: silver_crm_customers
           depends_on:
             - task_key: bronze_layer
-          disabled: false
-          email_notifications: {}
           notebook_task:
             notebook_path: ../src/silver/crm/silver_crm_cust_info.ipynb
             source: WORKSPACE
-          run_if: ALL_SUCCESS
-          timeout_seconds: 0
-          webhook_notifications: {}
-        - task_key: gold_layer
-          depends_on:
-            - task_key: silver_layer
           disabled: false
-          email_notifications: {}
-          notebook_task:
-            notebook_path: ../src/gold_customers.ipynb
-            source: WORKSPACE
           run_if: ALL_SUCCESS
-          timeout_seconds: 0
-          webhook_notifications: {}
-      email_notifications:
-        no_alert_for_skipped_runs: false
-      max_concurrent_runs: 1
-      parent_path: /Workspace/Users/devpesho2001@gmail.com
-      performance_target: PERFORMANCE_OPTIMIZED
-      queue:
-        enabled: true
-      timeout_seconds: 0
-      webhook_notifications: {}
+          timeout_seconds: 300
+        
+        - task_key: silver_crm_products
+          depends_on:
+            - task_key: bronze_layer
+          notebook_task:
+            notebook_path: ../src/silver/crm/silver_crm_prd_info.ipynb
+            source: WORKSPACE
+          disabled: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 300
+        
+        - task_key: silver_crm_sales
+          depends_on:
+            - task_key: bronze_layer
+          notebook_task:
+            notebook_path: ../src/silver/crm/silver_crm_sales_details.ipynb
+            source: WORKSPACE
+          disabled: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 300
+        
+        - task_key: silver_erp_customer_details
+          depends_on:
+            - task_key: bronze_layer
+          notebook_task:
+            notebook_path: ../src/silver/erp/silver_erp_cust_az12.ipynb
+            source: WORKSPACE
+          disabled: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 300
+
+        - task_key: silver_erp_customer_locations
+          depends_on:
+            - task_key: bronze_layer
+          notebook_task:
+            notebook_path: ../src/silver/erp/silver_erp_loc_a101.ipynb
+            source: WORKSPACE
+          disabled: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 300
+        
+        - task_key: silver_erp_product_categories
+          depends_on:
+            - task_key: bronze_layer
+          notebook_task:
+            notebook_path: ../src/silver/erp/silver_erp_px_cat_g1v2.ipynb
+            source: WORKSPACE
+          disabled: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 300
+        
+        # Gold layer
+        - task_key: gold_customers
+          depends_on:
+            - task_key: silver_crm_customers
+            - task_key: silver_erp_customer_details
+            - task_key: silver_erp_customer_locations
+          notebook_task:
+            notebook_path: ../src/gold/gold_customers.ipynb
+            source: WORKSPACE
+          disabled: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 300
+        
+        - task_key: gold_products
+          depends_on:
+            - task_key: silver_crm_products
+            - task_key: silver_erp_product_categories
+          notebook_task:
+            notebook_path: ../src/gold/gold_products.ipynb
+            source: WORKSPACE
+          disabled: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 300
+        
+        - task_key: gold_sales
+          depends_on:
+            - task_key: silver_crm_sales
+            - task_key: gold_customers
+          notebook_task:
+            notebook_path: ../src/gold/gold_sales.ipynb
+            source: WORKSPACE
+          disabled: false
+          run_if: ALL_SUCCESS
+          timeout_seconds: 300
