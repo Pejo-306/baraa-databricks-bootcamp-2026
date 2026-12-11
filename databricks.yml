@@ -1,3 +1,6 @@
+experimental:
+  skip_name_prefix_for_schema: true
+
 bundle:
   name: bike_data_lakehouse
   uuid: df2393c3-8433-4251-8dca-23b92b2812ea
@@ -7,11 +10,13 @@ include:
 
 variables:
   catalog:
-    description: The catalog to use
-    default: workspace
-  schema:
-    description: The schema to use
-    default: ${workspace.current_user.short_name}
+    default: baraa_databricks_bootcamp_2026
+  bronze_schema:
+    default: bronze
+  silver_schema:
+    default: silver
+  gold_schema:
+    default: gold
 
 targets:
   dev:
